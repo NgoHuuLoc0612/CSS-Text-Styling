@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Text Styling Tool</title>
+    
+    <!-- CDN Libraries -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Open+Sans:wght@300;400;600;700&family=Lato:wght@300;400;700&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Stylesheets -->
+    <link rel="stylesheet" href="styles/variables.css">
+    <link rel="stylesheet" href="styles/layout.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/animations.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1><i class="fas fa-palette"></i> CSS Text Styling Tool</h1>
+                <div class="header-actions">
+                    <button id="themeToggle" class="btn-icon" title="Toggle Theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button id="resetAll" class="btn-icon" title="Reset All">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- Sidebar Controls -->
+            <aside class="sidebar">
+                <div class="sidebar-content">
+                    <!-- Font Settings -->
+                    <section class="control-section">
+                        <h3><i class="fas fa-font"></i> Font Settings</h3>
+                        <div class="control-group">
+                            <label>Font Family</label>
+                            <select id="fontFamily" class="control-input"></select>
+                        </div>
+                        <div class="control-group">
+                            <label>Font Size: <span id="fontSizeValue">16px</span></label>
+                            <input type="range" id="fontSize" min="8" max="200" value="16" class="control-slider">
+                        </div>
+                        <div class="control-group">
+                            <label>Font Weight</label>
+                            <select id="fontWeight" class="control-input">
+                                <option value="100">Thin (100)</option>
+                                <option value="300">Light (300)</option>
+                                <option value="400" selected>Normal (400)</option>
+                                <option value="500">Medium (500)</option>
+                                <option value="600">Semi-Bold (600)</option>
+                                <option value="700">Bold (700)</option>
+                                <option value="900">Black (900)</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label>Font Style</label>
+                            <div class="button-group">
+                                <button class="btn-toggle active" data-style="normal">Normal</button>
+                                <button class="btn-toggle" data-style="italic">Italic</button>
+                                <button class="btn-toggle" data-style="oblique">Oblique</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Text Properties -->
+                    <section class="control-section">
+                        <h3><i class="fas fa-text-height"></i> Text Properties</h3>
+                        <div class="control-group">
+                            <label>Text Transform</label>
+                            <select id="textTransform" class="control-input">
+                                <option value="none">None</option>
+                                <option value="uppercase">Uppercase</option>
+                                <option value="lowercase">Lowercase</option>
+                                <option value="capitalize">Capitalize</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label>Text Decoration</label>
+                            <div class="button-group">
+                                <button class="btn-toggle active" data-decoration="none">None</button>
+                                <button class="btn-toggle" data-decoration="underline">Underline</button>
+                                <button class="btn-toggle" data-decoration="overline">Overline</button>
+                                <button class="btn-toggle" data-decoration="line-through">Strike</button>
+                            </div>
+                        </div>
+                        <div class="control-group">
+                            <label>Text Align</label>
+                            <div class="button-group">
+                                <button class="btn-toggle" data-align="left"><i class="fas fa-align-left"></i></button>
+                                <button class="btn-toggle" data-align="center"><i class="fas fa-align-center"></i></button>
+                                <button class="btn-toggle" data-align="right"><i class="fas fa-align-right"></i></button>
+                                <button class="btn-toggle" data-align="justify"><i class="fas fa-align-justify"></i></button>
+                            </div>
+                        </div>
+                        <div class="control-group">
+                            <label>Line Height: <span id="lineHeightValue">1.5</span></label>
+                            <input type="range" id="lineHeight" min="0.5" max="3" step="0.1" value="1.5" class="control-slider">
+                        </div>
+                        <div class="control-group">
+                            <label>Letter Spacing: <span id="letterSpacingValue">0px</span></label>
+                            <input type="range" id="letterSpacing" min="-5" max="20" step="0.5" value="0" class="control-slider">
+                        </div>
+                        <div class="control-group">
+                            <label>Word Spacing: <span id="wordSpacingValue">0px</span></label>
+                            <input type="range" id="wordSpacing" min="-10" max="50" step="1" value="0" class="control-slider">
+                        </div>
+                    </section>
+
+                    <!-- Color Settings -->
+                    <section class="control-section">
+                        <h3><i class="fas fa-palette"></i> Colors</h3>
+                        <div class="control-group">
+                            <label>Text Color</label>
+                            <input type="color" id="textColor" value="#333333" class="control-color">
+                        </div>
+                        <div class="control-group">
+                            <label>Background Color</label>
+                            <input type="color" id="bgColor" value="#ffffff" class="control-color">
+                        </div>
+                        <div class="control-group">
+                            <label>Gradient Background</label>
+                            <div class="gradient-controls">
+                                <input type="color" id="gradientColor1" value="#667eea" class="control-color">
+                                <input type="color" id="gradientColor2" value="#764ba2" class="control-color">
+                                <button id="applyGradient" class="btn-primary">Apply</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Shadow Effects -->
+                    <section class="control-section">
+                        <h3><i class="fas fa-magic"></i> Shadow Effects</h3>
+                        <div class="control-group">
+                            <label>
+                                <input type="checkbox" id="enableShadow"> Enable Text Shadow
+                            </label>
+                        </div>
+                        <div id="shadowControls" style="display: none;">
+                            <div class="control-group">
+                                <label>Horizontal: <span id="shadowXValue">2px</span></label>
+                                <input type="range" id="shadowX" min="-20" max="20" value="2" class="control-slider">
+                            </div>
+                            <div class="control-group">
+                                <label>Vertical: <span id="shadowYValue">2px</span></label>
+                                <input type="range" id="shadowY" min="-20" max="20" value="2" class="control-slider">
+                            </div>
+                            <div class="control-group">
+                                <label>Blur: <span id="shadowBlurValue">4px</span></label>
+                                <input type="range" id="shadowBlur" min="0" max="50" value="4" class="control-slider">
+                            </div>
+                            <div class="control-group">
+                                <label>Shadow Color</label>
+                                <input type="color" id="shadowColor" value="#000000" class="control-color">
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Advanced Effects -->
+                    <section class="control-section">
+                        <h3><i class="fas fa-star"></i> Advanced Effects</h3>
+                        <div class="control-group">
+                            <label>Text Stroke Width: <span id="strokeWidthValue">0px</span></label>
+                            <input type="range" id="strokeWidth" min="0" max="5" step="0.1" value="0" class="control-slider">
+                        </div>
+                        <div class="control-group">
+                            <label>Stroke Color</label>
+                            <input type="color" id="strokeColor" value="#000000" class="control-color">
+                        </div>
+                        <div class="control-group">
+                            <label>Opacity: <span id="opacityValue">100%</span></label>
+                            <input type="range" id="opacity" min="0" max="100" value="100" class="control-slider">
+                        </div>
+                        <div class="control-group">
+                            <label>Rotation: <span id="rotationValue">0deg</span></label>
+                            <input type="range" id="rotation" min="-180" max="180" value="0" class="control-slider">
+                        </div>
+                        <div class="control-group">
+                            <label>Animation</label>
+                            <select id="animation" class="control-input"></select>
+                        </div>
+                    </section>
+
+                    <!-- Presets -->
+                    <section class="control-section">
+                        <h3><i class="fas fa-save"></i> Presets</h3>
+                        <div class="preset-buttons">
+                            <button class="btn-preset" data-preset="heading">Heading</button>
+                            <button class="btn-preset" data-preset="subtitle">Subtitle</button>
+                            <button class="btn-preset" data-preset="body">Body Text</button>
+                            <button class="btn-preset" data-preset="quote">Quote</button>
+                            <button class="btn-preset" data-preset="code">Code</button>
+                            <button class="btn-preset" data-preset="neon">Neon</button>
+                        </div>
+                    </section>
+                </div>
+            </aside>
+
+            <!-- Preview Area -->
+            <main class="preview-area">
+                <div class="preview-container">
+                    <div id="textPreview" class="text-preview" contenteditable="true">
+                        Click here to edit your text and see the styling in real-time!
+                    </div>
+                </div>
+
+                <!-- Code Output -->
+                <div class="code-section">
+                    <div class="code-header">
+                        <h3><i class="fas fa-code"></i> Generated CSS Code</h3>
+                        <div class="code-actions">
+                            <button id="copyCode" class="btn-secondary">
+                                <i class="fas fa-copy"></i> Copy Code
+                            </button>
+                            <button id="downloadCSS" class="btn-secondary">
+                                <i class="fas fa-download"></i> Download CSS
+                            </button>
+                        </div>
+                    </div>
+                    <pre><code id="cssOutput" class="language-css"></code></pre>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.21/lodash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    
+    <!-- Application Scripts -->
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
